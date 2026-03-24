@@ -5,28 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spinning Wheel App</title>
     <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
         #wheel {
-            width: 300px;
-            height: 300px;
             border: 16px solid #f3f3f3;
             border-top: 16px solid #3498db;
             border-radius: 50%;
-            animation: spin 2s linear infinite;
+            width: 300px;
+            height: 300px;
+            position: relative;
+            animation: spin 5s infinite linear;
         }
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+        .segment {
+            position: absolute;
+            height: 50%;
+            width: 50%;
+            transform-origin: 100%;
+            color: black;
+            text-align: right;
+            line-height: 1.5;
+        }
+        #confetti {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
     </style>
 </head>
 <body>
-    <h1>Spinning Wheel App</h1>
-    <div id="wheel"></div>
-    <button onclick="startWheel()">Spin the Wheel!</button>
+    <div id="wheel">
+        <div class="segment" style="transform: rotate(0deg);">Segment 1</div>
+        <div class="segment" style="transform: rotate(30deg);">Segment 2</div>
+        <div class="segment" style="transform: rotate(60deg);">Segment 3</div>
+        <div class="segment" style="transform: rotate(90deg);">Segment 4</div>
+        <div class="segment" style="transform: rotate(120deg);">Segment 5</div>
+        <div class="segment" style="transform: rotate(150deg);">Segment 6</div>
+        <div class="segment" style="transform: rotate(180deg);">Segment 7</div>
+        <div class="segment" style="transform: rotate(210deg);">Segment 8</div>
+        <div class="segment" style="transform: rotate(240deg);">Segment 9</div>
+        <div class="segment" style="transform: rotate(270deg);">Segment 10</div>
+        <div class="segment" style="transform: rotate(300deg);">Segment 11</div>
+        <div class="segment" style="transform: rotate(330deg);">Segment 12</div>
+    </div>
+    <button onclick="spinWheel()">Spin</button>
+    <div id="confetti">🎉🎉🎉</div>
     <script>
-        function startWheel() {
-            const wheel = document.getElementById('wheel');
-            wheel.style.animationPlayState = 'running';
+        function spinWheel() {
+            document.getElementById('wheel').style.animation = 'spin 5s ease-out forwards';
+            setTimeout(showConfetti, 5000);
+        }
+        function showConfetti() {
+            document.getElementById('confetti').style.display = 'block';
         }
     </script>
 </body>
